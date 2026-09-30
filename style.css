@@ -59,11 +59,14 @@ button { font: inherit; }
 .scroll-cue i { border-bottom: 1px solid var(--mint); border-right: 1px solid var(--mint); height: 9px; transform: rotate(45deg) translateY(-3px); width: 9px; }
 .trust-band { background: #e6eeeb; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); padding: 21px clamp(22px, 8vw, 128px); }
 .trust-band > div { border-left: 1px solid #c5d3cf; display: block; min-width: 0; padding: 1px 22px; position: relative; }
-.trust-band > div:first-child { border-left: 0; padding-left: 0; }
+.trust-band > div:first-child { border-left: 0; display: grid; column-gap: 9px; grid-template-columns: 8px minmax(0, 1fr); padding-left: 22px; }
 .trust-band strong { color: var(--ink); display: block; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
 .trust-band span:not(.status-dot) { color: var(--muted); display: block; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
 .status-dot { background: var(--mint); display: inline-block; height: 8px; width: 8px; }
-.trust-band .status-dot { left: 0; position: absolute; top: 6px; }
+.trust-band > div:first-child strong,.trust-band > div:first-child span:not(.status-dot) { grid-column: 2; }
+.trust-band > div:first-child strong { grid-row: 1; }
+.trust-band > div:first-child span:not(.status-dot) { grid-row: 2; }
+.trust-band .status-dot { grid-column: 1; grid-row: 1 / span 2; margin-top: 4px; }
 .section { padding: 112px clamp(22px, 8vw, 128px); }
 .approach-section { display: grid; gap: clamp(36px, 7vw, 100px); grid-template-columns: .77fr 1.23fr; }
 .section-heading { align-self: start; position: sticky; top: 115px; }
@@ -242,8 +245,9 @@ button { font: inherit; }
   .hero-visual-label { bottom: 60px; font-size: 8px; right: 20px; }
   .scroll-cue { bottom: 19px; font-size: 8px; left: 22px; }
   .trust-band { grid-template-columns: 1fr; padding: 10px 22px; }
-  .trust-band > div,.trust-band > div:first-child { border-bottom: 1px solid #c5d3cf; border-left: 0; padding: 11px 0 11px 20px; }
-  .trust-band .status-dot { left: 0; top: 17px; }
+  .trust-band > div { border-bottom: 1px solid #c5d3cf; border-left: 0; padding: 11px 0; }
+  .trust-band > div:first-child { padding-left: 20px; }
+  .trust-band .status-dot { margin-top: 4px; }
   .trust-band > div:last-child { border-bottom: 0; }
   .section { padding: 77px 23px; }
   .approach-section { gap: 35px; }
