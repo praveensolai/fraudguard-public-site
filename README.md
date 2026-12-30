@@ -18,4 +18,4 @@ This repository contains the frontend website showcasing FraudGuard, its feature
 
 Project
 
-FraudGuard – Smarter Banking Security.
+FraudGuard – Smarter Banking Security
